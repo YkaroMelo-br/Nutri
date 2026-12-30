@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontcamp — Nutri no Front | Aceleradora de Carreira para Nutricionistas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B100E',
+            forest: '#14241D',
+            forestLight: '#1E352B',
+            alabaster: '#F5F3EC',
+            sand: '#E6E1D3',
+            limefront: '#C2E553',
+            limehover: '#D2F06E',
+            ink: '#121815',
+            muted: '#5A655F'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B100E;
+      color: #F5F3EC;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
+    }
+    .font-mono-label {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em;
+    }
+    .glass-nav {
+      background: rgba(11, 16, 14, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .editorial-grid {
+      background-image: linear-gradient(to right, rgba(245, 243, 236, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(245, 243, 236, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(245, 243, 236, 0.16);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #C2E553;
+      border: 3px solid #0B100E;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(194, 229, 83, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    .modal-backdrop {
+      background: rgba(6, 10, 8, 0.78);
+      backdrop-filter: blur(8px);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #98C93C, #C2E553, #E6F89D);
+      z-index: 60;
+      box-shadow: 0 0 12px rgba(194, 229, 83, 0.7);
+      transition: width 0.08s linear;
+    }
+    /* Scroll Reveal Animations */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    [data-reveal="left"] {
+      transform: translateX(-32px);
+    }
+    [data-reveal="right"] {
+      transform: translateX(32px);
+    }
+    [data-reveal="scale"] {
+      transform: scale(0.95) translateY(20px);
+    }
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+    /* Kinetic Scroll-Lit Text (Sobre Nós) */
+    .kinetic-word {
+      color: rgba(245, 243, 236, 0.22);
+      transition: color 0.32s ease, text-shadow 0.32s ease;
+      display: inline-block;
+      margin-right: 0.26em;
+    }
+    .kinetic-word.lit {
+      color: #F5F3EC;
+    }
+    .kinetic-word.lit-accent {
+      color: #C2E553;
+      text-shadow: 0 0 24px rgba(194, 229, 83, 0.25);
+    }
+    /* Infinite Editorial Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    /* Interactive Card Lift & Glow */
+    .interactive-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.45);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    /* Storytelling Blueprint & Timeline */
+    .story-chapter {
+      opacity: 0.42;
+      transform: translateY(16px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease,
+                  box-shadow 0.4s ease;
+    }
+    .story-chapter.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      border-color: rgba(194, 229, 83, 0.65);
+      box-shadow: 0 22px 48px -18px rgba(194, 229, 83, 0.18);
+    }
+    .story-chapter.is-passed {
+      opacity: 0.85;
+      transform: translateY(0) scale(1);
+      border-color: rgba(194, 229, 83, 0.28);
+    }
+    .blueprint-block {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.35;
+      transform: translateX(-8px);
+    }
+    .blueprint-block.is-built {
+      opacity: 0.92;
+      transform: translateX(0);
+      border-color: rgba(194, 229, 83, 0.35);
+      background: rgba(20, 36, 29, 0.9);
+    }
+    .blueprint-block.is-current {
+      opacity: 1;
+      transform: translateX(6px);
+      border-color: #C2E553;
+      background: rgba(194, 229, 83, 0.14);
+      box-shadow: 0 0 24px rgba(194, 229, 83, 0.16);
+    }
+    /* Mentor Directional Transition Animations */
+    @keyframes mentorEnterRight {
+      0% { opacity: 0; transform: translateX(34px) scale(0.97); filter: blur(4px); }
+      100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+    }
+    @keyframes mentorEnterLeft {
+      0% { opacity: 0; transform: translateX(-34px) scale(0.97); filter: blur(4px); }
+      100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+    }
+    @keyframes portraitZoomIn {
+      0% { opacity: 0; transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .mentor-enter-right {
+      animation: mentorEnterRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .mentor-enter-left {
+      animation: mentorEnterLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .portrait-reveal {
+      animation: portraitZoomIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .marquee-track, .float-slow { animation: none !important; }
+      .kinetic-word { color: #F5F3EC !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-limefront selection:text-obsidian">
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl border border-limefront/30 bg-forest px-4 py-3 text-sm font-medium text-alabaster shadow-2xl">
+    <span class="inline-block h-2 w-2 rounded-full bg-limefront"></span>
+    <span id="toastText">Ação concluída</span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-white/10">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Mark -->
+      <a href="#topo" class="flex items-center gap-3 group">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-limefront text-obsidian transition-transform group-hover:scale-105">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 5H19L16.5 9.5H9.5V12H15.5L13.5 16H9.5V20H4V5Z" fill="#0B100E"/>
+            <path d="M17 13L21 17L17 21V13Z" fill="#14241D"/>
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="font-display block text-base font-bold tracking-tight text-alabaster">FRONTCAMP</span>
+          <span class="font-mono-label text-[10px] uppercase text-alabaster/60">Nutri no Front</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-6 text-sm font-medium text-alabaster/75 lg:flex">
+        <a href="#programa" class="transition-colors hover:text-limefront">O Programa</a>
+        <a href="#trilha" class="transition-colors hover:text-limefront">Trilha</a>
+        <a href="#sobre" class="transition-colors hover:text-limefront">Sobre Nós</a>
+        <a href="#mentores" class="transition-colors hover:text-limefront">Mentores</a>
+        <a href="#resultados" class="transition-colors hover:text-limefront">Resultados</a>
+        <a href="#investimento" class="transition-colors hover:text-limefront">Investimento</a>
+        <a href="#duvidas" class="transition-colors hover:text-limefront">Dúvidas</a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden items-center gap-2.5 sm:flex">
+        <button id="openBrandBookBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-alabaster transition hover:border-limefront/50 hover:bg-white/10">
+          <i data-lucide="palette" class="h-3.5 w-3.5 text-limefront"></i>
+          <span>Brand Book</span>
+        </button>
+        <a href="#investimento" class="inline-flex items-center gap-2 rounded-lg bg-limefront px-4 py-2 text-xs font-bold uppercase tracking-wide text-obsidian transition hover:bg-limehover">
+          <span>Entrar no Frontcamp</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" class="inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-alabaster lg:hidden">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-obsidian px-4 pb-5 pt-3 lg:hidden">
+      <div class="flex flex-col gap-2 text-sm font-medium text-alabaster/85">
+        <a href="#programa" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">O Programa</a>
+        <a href="#trilha" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Trilha de 6 Módulos</a>
+        <a href="#sobre" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Sobre Nós</a>
+        <a href="#mentores" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Mentores</a>
+        <a href="#resultados" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Resultados</a>
+        <a href="#investimento" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Investimento</a>
+        <a href="#duvidas" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Dúvidas</a>
+        <div class="mt-2 flex gap-2">
+          <button id="openBrandBookMobileBtn" type="button" class="flex-1 rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-semibold text-alabaster">
+            Ver Brand Book
+          </button>
+          <a href="#investimento" class="mobile-nav-link flex-1 rounded-lg bg-limefront px-3 py-2.5 text-center text-xs font-bold text-obsidian">
+            Entrar Agora
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO SECTION -->
+    <section class="editorial-grid relative overflow-hidden border-b border-white/10 pb-16 pt-12 sm:pb-24 sm:pt-20">
+      <div class="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-limefront/10 blur-3xl"></div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7">
+            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-limefront/30 bg-forest/80 px-3.5 py-1.5">
+              <span class="h-2 w-2 rounded-full bg-limefront"></span>
+              <span class="font-mono-label text-[11px] uppercase text-limefront">Aceleradora de Carreira • Nutri no Front</span>
+            </div>
+
+            <h1 class="font-display text-4xl font-bold leading-[1.06] text-alabaster sm:text-5xl lg:text-[3.5rem]">
+              A faculdade te ensina nutrição, <span class="text-limefront">nós te transformamos em nutricionista.</span>
+            </h1>
+
+            <p class="mt-6 max-w-2xl text-base leading-relaxed text-alabaster/75 sm:text-lg">
+              O programa de aceleração criado para recém-formados, estudantes do último semestre e profissionais travados no início da jornada. Durante <strong class="font-semibold text-alabaster">1 ano completo</strong>, acesse a metodologia validada por mais de 1.000 nutricionistas — com <strong class="font-semibold text-alabaster">encontro ao vivo mensal com Lucas Ribeiro</strong>.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button id="heroEnrollBtn" type="button" class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-limefront px-6 py-4 text-sm font-bold uppercase tracking-wide text-obsidian shadow-lg shadow-limefront/15 transition hover:bg-limehover">
+                <span>Entrar no Frontcamp</span>
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </button>
+              <a href="#trilha" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-4 text-sm font-semibold text-alabaster transition hover:border-white/30 hover:bg-white/10">
+                <span>Explorar os 6 módulos</span>
+                <i data-lucide="layers" class="h-4 w-4 text-limefront"></i>
+              </a>
+            </div>
+
+            <!-- Key Grounded Metrics Bar -->
+            <div class="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-7" data-reveal style="--reveal-delay:120ms">
+              <div>
+                <p class="font-display text-2xl font-bold text-alabaster sm:text-3xl"><span data-count-to="1000" data-prefix="+" data-format="pt">1.000</span></p>
+                <p class="mt-1 text-xs text-alabaster/60">Carreiras transformadas</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl font-bold text-alabaster sm:text-3xl"><span data-count-to="12" data-suffix="x">12x</span></p>
+                <p class="mt-1 text-xs text-alabaster/60">Encontros ao vivo mensais</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl font-bold text-limefront sm:text-3xl"><span data-count-to="15" data-suffix=" dias">15 dias</span></p>
+                <p class="mt-1 text-xs text-alabaster/60">Garantia incondicional</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual: Interactive Frontcamp Career Telemetry & Real Proof Stage -->
+          <div class="lg:col-span-5">
+            <div id="heroParallaxCard" class="relative overflow-hidden rounded-3xl border border-limefront/25 bg-gradient-to-br from-forest via-[#0F1A15] to-obsidian p-5 shadow-2xl transition-transform duration-300 sm:p-6" data-reveal="scale">
+              <!-- Ambient glow -->
+              <div class="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-limefront/15 blur-3xl"></div>
+
+              <!-- Top Status Bar -->
+              <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div class="flex items-center gap-2">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-limefront opacity-75"></span>
+                    <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-limefront"></span>
+                  </span>
+                  <span class="font-mono-label text-[10px] uppercase text-limefront">Radar de Resultados • Frontcamp</span>
+                </div>
+                <span class="font-mono-label rounded-md border border-white/10 bg-obsidian/70 px-2 py-0.5 text-[10px] text-alabaster/65">DNA ANTI-BULLSHIT</span>
+              </div>
+
+              <!-- Animated SVG Growth Curve + Interactive Proof Switcher -->
+              <div class="mt-5 rounded-2xl border border-white/10 bg-obsidian/75 p-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p id="heroCaseTag" class="font-mono-label text-[10px] uppercase text-limefront">Caso Real • 1º Mês de Consultório</p>
+                    <p id="heroCaseMetric" class="font-display mt-1 text-2xl font-bold text-alabaster sm:text-3xl">R$ 5.440,00</p>
+                    <p id="heroCaseSub" class="mt-0.5 text-xs text-alabaster/65">Rafael Lins • 9 pacientes com ~250 seguidores</p>
+                  </div>
+                  <div class="flex gap-1">
+                    <button type="button" data-hero-case="0" class="hero-case-dot h-2 w-6 rounded-full bg-limefront transition-all"></button>
+                    <button type="button" data-hero-case="1" class="hero-case-dot h-2 w-2 rounded-full bg-white/25 transition-all hover:bg-white/50"></button>
+                    <button type="button" data-hero-case="2" class="hero-case-dot h-2 w-2 rounded-full bg-white/25 transition-all hover:bg-white/50"></button>
+                  </div>
+                </div>
+
+                <!-- Clean Bespoke Growth Trajectory SVG -->
+                <div class="mt-4">
+                  <svg viewBox="0 0 320 84" class="h-20 w-full overflow-visible" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="heroCurveGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#C2E553" stop-opacity="0.32" />
+                        <stop offset="100%" stop-color="#C2E553" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 72 C55 68, 95 58, 145 44 C195 30, 245 20, 320 8 L320 84 L0 84 Z" fill="url(#heroCurveGrad)" />
+                    <path d="M0 72 C55 68, 95 58, 145 44 C195 30, 245 20, 320 8" fill="none" stroke="#C2E553" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="145" cy="44" r="4" fill="#0B100E" stroke="#C2E553" stroke-width="2" />
+                    <circle cx="320" cy="8" r="5" fill="#C2E553" />
+                  </svg>
+                  <div class="flex justify-between font-mono-label text-[9px] uppercase text-alabaster/45">
+                    <span>Faculdade</span>
+                    <span>Estrutura + Vendas</span>
+                    <span class="text-limefront">Consultório Ativo</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real Mentors Trio Strip -->
+              <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="flex -space-x-2.5">
+                    <div class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-obsidian bg-forest font-mono-label text-xs font-bold text-limefront">
+                      <span>FT</span>
+                      <img src="https://nutrinofront.com.br/wp-content/uploads/2026/05/Filipebio3.png" alt="Filipe Testoni" onerror="this.style.display='none'" class="absolute inset-0 h-full w-full object-cover object-top" />
+                    </div>
+                    <div class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-obsidian bg-forest font-mono-label text-xs font-bold text-limefront">
+                      <span>LR</span>
+                      <img src="https://nutrinofront.com.br/wp-content/uploads/2026/05/Lucasbio3.png" alt="Lucas Ribeiro" onerror="this.style.display='none'" class="absolute inset-0 h-full w-full object-cover object-top" />
+                    </div>
+                    <div class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-obsidian bg-forest font-mono-label text-xs font-bold text-limefront">
+                      <span>VB</span>
+                      <img src="https://nutrinofront.com.br/wp-content/uploads/2026/05/Vinibio2.png" alt="Vinícius Borges" onerror="this.style.display='none'" class="absolute inset-0 h-full w-full object-cover object-top" />
+                    </div>
+                  </div>
+                  <div class="leading-tight">
+                    <p class="text-xs font-bold text-alabaster">Filipe, Lucas &amp; Vini</p>
+                    <p class="text-[11px] text-alabaster/60">Encontro ao vivo mensal incluso</p>
+                  </div>
+                </div>
+                <a href="#mentores" class="font-mono-label shrink-0 rounded-lg border border-limefront/30 bg-limefront/10 px-2.5 py-1.5 text-[10px] font-bold uppercase text-limefront transition hover:bg-limefront hover:text-obsidian">
+                  Ver ↗
+                </a>
+              </div>
+
+              <!-- Bottom Pillar Pills -->
+              <div class="mt-4 grid grid-cols-2 gap-2.5 text-[11px]">
+                <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-obsidian/55 px-3 py-2.5 text-alabaster/85">
+                  <i data-lucide="check-circle-2" class="h-3.5 w-3.5 shrink-0 text-limefront"></i>
+                  <span>Sem dancinhas</span>
+                </div>
+                <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-obsidian/55 px-3 py-2.5 text-alabaster/85">
+                  <i data-lucide="check-circle-2" class="h-3.5 w-3.5 shrink-0 text-limefront"></i>
+                  <span>Sem charlatanismo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC MARQUEE RIBBON -->
+    <div class="overflow-hidden border-b border-limefront/20 bg-limefront py-2.5 text-obsidian">
+      <div class="marquee-track flex items-center gap-8 font-mono-label text-[11px] font-bold uppercase tracking-widest">
+        <span>+1.000 CARREIRAS TRANSFORMADAS</span><span>✦</span>
+        <span>R$ 5.440 NO 1º MÊS COM 250 SEGUIDORES</span><span>✦</span>
+        <span>6K/MÊS RECÉM-FORMADA</span><span>✦</span>
+        <span>SAIU DO CLT NO 1º DIA DE FORMADA</span><span>✦</span>
+        <span>ENCONTRO AO VIVO MENSAL COM LUCAS RIBEIRO</span><span>✦</span>
+        <span>DNA ANTI-BULLSHIT</span><span>✦</span>
+        <span>+1.000 CARREIRAS TRANSFORMADAS</span><span>✦</span>
+        <span>R$ 5.440 NO 1º MÊS COM 250 SEGUIDORES</span><span>✦</span>
+        <span>6K/MÊS RECÉM-FORMADA</span><span>✦</span>
+        <span>SAIU DO CLT NO 1º DIA DE FORMADA</span><span>✦</span>
+        <span>ENCONTRO AO VIVO MENSAL COM LUCAS RIBEIRO</span><span>✦</span>
+        <span>DNA ANTI-BULLSHIT</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- ANTI-BULLSHIT MANIFESTO RIBBON -->
+    <section class="border-b border-white/10 bg-forest/70 py-6">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-obsidian/40 p-4">
+            <i data-lucide="banknote" class="mt-0.5 h-4 w-4 shrink-0 text-limefront"></i>
+            <div>
+              <p class="font-mono-label text-[11px] uppercase text-limefront">Dinheiro</p>
+              <p class="mt-0.5 text-xs text-alabaster/80">Sem tabu e sem ostentação.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-obsidian/40 p-4">
+            <i data-lucide="stethoscope" class="mt-0.5 h-4 w-4 shrink-0 text-limefront"></i>
+            <div>
+              <p class="font-mono-label text-[11px] uppercase text-limefront">Nutrição</p>
+              <p class="mt-0.5 text-xs text-alabaster/80">Sem modismos ou charlatanismo.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-obsidian/40 p-4">
+            <i data-lucide="compass" class="mt-0.5 h-4 w-4 shrink-0 text-limefront"></i>
+            <div>
+              <p class="font-mono-label text-[11px] uppercase text-limefront">Carreira</p>
+              <p class="mt-0.5 text-xs text-alabaster/80">Sem burnout, mas sem preguiça.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-obsidian/40 p-4">
+            <i data-lucide="megaphone" class="mt-0.5 h-4 w-4 shrink-0 text-limefront"></i>
+            <div>
+              <p class="font-mono-label text-[11px] uppercase text-limefront">Marketing</p>
+              <p class="mt-0.5 text-xs text-alabaster/80">Sem dancinhas ou viralização vazia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT THE PROGRAM (UPGRADED EDITORIAL BENTO + TRANSFORMATION SHOWCASE) -->
+    <section id="programa" class="relative overflow-hidden bg-alabaster py-20 text-ink sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header + Interactive Mode Switch -->
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal>
+          <div class="max-w-2xl">
+            <span class="font-mono-label inline-flex items-center gap-2 rounded-full bg-forest px-3.5 py-1.5 text-[11px] font-semibold uppercase text-limefront">
+              <span class="h-1.5 w-1.5 rounded-full bg-limefront"></span>
+              Sobre o treinamento
+            </span>
+            <h2 class="font-display mt-4 text-3xl font-bold leading-[1.1] text-ink sm:text-4xl lg:text-[2.75rem]">
+              Muito mais que um curso: um mapa tático para construir seu consultório.
+            </h2>
+          </div>
+
+          <!-- Interactive Before vs After Pill -->
+          <div class="inline-flex self-start rounded-xl border border-ink/15 bg-sand/70 p-1 lg:self-auto">
+            <button id="progModeAfter" type="button" class="rounded-lg bg-forest px-4 py-2 text-xs font-bold text-limefront shadow-sm transition">
+              Com o Frontcamp
+            </button>
+            <button id="progModeBefore" type="button" class="rounded-lg px-4 py-2 text-xs font-semibold text-ink/70 transition hover:text-ink">
+              Sem método (Início comum)
+            </button>
+          </div>
+        </div>
+
+        <!-- Bento Showcase Grid -->
+        <div class="mt-10 grid gap-5 lg:grid-cols-12">
+          <!-- Featured Visual Simulator (Left 5 cols): Morphs Live between Com o Frontcamp vs Sem Método -->
+          <div id="progFeaturedCard" class="flex flex-col justify-between overflow-hidden rounded-3xl border border-ink/10 bg-forest p-6 text-alabaster shadow-xl transition-all duration-500 sm:p-7 lg:col-span-5" data-reveal="left">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span id="progCardEyebrow" class="font-mono-label inline-flex items-center gap-1.5 rounded-full bg-limefront/15 px-3 py-1 text-[10px] font-bold uppercase text-limefront">
+                  <span class="h-1.5 w-1.5 rounded-full bg-limefront"></span>
+                  Rotina com o Frontcamp
+                </span>
+                <span id="progModeBadge" class="font-mono-label text-[10px] uppercase text-alabaster/60">Semana Real</span>
+              </div>
+
+              <h3 id="progCardTitle" class="font-display mt-4 text-2xl font-bold leading-snug text-alabaster">
+                Consultório organizado, agenda previsível e venda sem desconforto
+              </h3>
+
+              <!-- Dynamic Visual Week Agenda Mockup -->
+              <div id="progAgendaMockup" class="mt-5 rounded-2xl border border-white/10 bg-obsidian/75 p-4 transition-all duration-500">
+                <!-- Populated dynamically by renderProgramPillars() -->
+              </div>
+
+              <!-- Dynamic WhatsApp / Patient Message Contrast Mockup -->
+              <div id="progChatMockup" class="mt-3.5 rounded-2xl border border-white/10 bg-obsidian/75 p-4 transition-all duration-500">
+                <!-- Populated dynamically by renderProgramPillars() -->
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
+              <div class="rounded-xl bg-obsidian/55 p-3">
+                <p id="progStat1Val" class="font-display text-lg font-bold text-limefront">1 Ano + Ao Vivo</p>
+                <p id="progStat1Lbl" class="text-[11px] text-alabaster/65">Com Lucas Ribeiro</p>
+              </div>
+              <div class="rounded-xl bg-obsidian/55 p-3">
+                <p id="progStat2Val" class="font-display text-lg font-bold text-alabaster">Previsibilidade</p>
+                <p id="progStat2Lbl" class="text-[11px] text-alabaster/65">Sem depender de sorte</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Pillars Interactive Bento Grid (Right 7 cols) -->
+          <div id="programPillarsGrid" class="grid gap-4 sm:grid-cols-2 lg:col-span-7" data-reveal="right">
+            <!-- Populated dynamically by JS based on progMode (Com o Frontcamp vs Sem método) -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCROLL-DRIVEN STORYTELLING CURRICULUM -->
+    <section id="trilha" class="relative border-y border-white/10 bg-obsidian py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+          <div class="max-w-2xl">
+            <span class="font-mono-label text-xs uppercase text-limefront">Jornada em Construção • Role para montar</span>
+            <h2 class="font-display mt-3 text-3xl font-bold text-alabaster sm:text-4xl lg:text-[2.75rem]">
+              O que você vai aprender no Frontcamp
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-alabaster/70 sm:text-base">
+              Conforme você rola a página, cada camada do seu consultório vai se encaixando passo a passo — da primeira consulta à captação previsível todos os dias.
+            </p>
+          </div>
+          <div class="rounded-xl border border-limefront/25 bg-forest/70 px-4 py-3 text-xs">
+            <span class="text-alabaster/65">Prioridades marcadas:</span>
+            <span id="priorityCounter" class="ml-1.5 font-mono-label font-semibold text-limefront">0 de 6</span>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
+          <!-- STICKY LEFT BLUEPRINT: Builds up visually as you scroll! -->
+          <div class="lg:sticky lg:top-24 lg:col-span-5">
+            <div class="rounded-3xl border border-white/15 bg-forest/80 p-6 shadow-2xl backdrop-blur-md">
+              <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div>
+                  <span class="font-mono-label text-[10px] uppercase text-limefront">Blueprint do Consultório</span>
+                  <h3 id="blueprintStageTitle" class="font-display mt-1 text-lg font-bold text-alabaster">Etapa 01 de 06</h3>
+                </div>
+                <div class="text-right">
+                  <span id="blueprintPct" class="font-mono-label text-xl font-bold text-limefront">17%</span>
+                  <p class="text-[10px] text-alabaster/55">construído</p>
+                </div>
+              </div>
+
+              <!-- Animated Progress Track -->
+              <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-obsidian">
+                <div id="blueprintBar" class="h-full rounded-full bg-gradient-to-r from-[#87B832] to-limefront transition-all duration-500" style="width: 17%"></div>
+              </div>
+
+              <!-- Stacking Architectural Blocks -->
+              <div id="blueprintStack" class="mt-5 space-y-2">
+                <!-- Populated by JS -->
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
+                <span class="text-alabaster/60">Clique em qualquer camada para ir direto</span>
+                <a href="#investimento" class="font-semibold text-limefront hover:underline">Entrar →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT SCROLLING STORYTELLING CHAPTERS -->
+          <div class="relative lg:col-span-7">
+            <!-- Vertical Animated Rail -->
+            <div class="pointer-events-none absolute bottom-6 left-5 top-6 hidden w-0.5 bg-white/10 sm:block">
+              <div id="storyRailFill" class="w-full bg-gradient-to-b from-limefront to-[#87B832] transition-all duration-300" style="height: 16%"></div>
+            </div>
+
+            <div id="storyChaptersList" class="space-y-8 sm:pl-14">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED SOBRE NÓS SECTION (KINETIC SCROLL-LIT MANIFESTO) -->
+    <section id="sobre" class="relative overflow-hidden border-b border-white/10 bg-forest py-24 text-alabaster sm:py-32">
+      <div class="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-limefront/10 blur-3xl float-slow"></div>
+      <div class="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-limefront/10 blur-3xl float-slow"></div>
+
+      <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4" data-reveal>
+          <div class="inline-flex items-center gap-2 rounded-full border border-limefront/30 bg-obsidian/50 px-3.5 py-1.5">
+            <span class="h-2 w-2 rounded-full bg-limefront"></span>
+            <span class="font-mono-label text-[11px] uppercase text-limefront">Quem somos • Sobre Nós</span>
+          </div>
+          <span class="font-mono-label text-[11px] uppercase text-alabaster/50">Role para iluminar o manifesto ↓</span>
+        </div>
+
+        <!-- Kinetic Scroll-Revealed Text -->
+        <div id="kineticSobreText" class="font-display mt-8 text-2xl font-semibold leading-[1.35] sm:text-3xl lg:text-[2.25rem]">
+          <!-- Populated word-by-word by JS for smooth scroll illumination -->
+        </div>
+
+        <!-- Real Community Group Photo ("A Galera do Front") -->
+        <div class="mt-12 overflow-hidden rounded-3xl border border-limefront/25 bg-obsidian/70 p-2 shadow-2xl" data-reveal="scale">
+          <div class="relative overflow-hidden rounded-2xl">
+            <img
+              src="https://lribeironutricao.com.br/front.webp"
+              alt="Foto da comunidade e alunos do Nutri no Front segurando a faixa Anti-Bullshit"
+              class="aspect-[16/9] w-full max-w-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/15 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div>
+                <span class="font-mono-label inline-block rounded-full bg-limefront px-3 py-1 text-[10px] font-bold uppercase text-obsidian">Comunidade Real</span>
+                <p class="font-display mt-2 text-lg font-bold text-alabaster sm:text-xl">Mais de 1.000 nutricionistas construindo juntos no Front</p>
+              </div>
+              <span class="font-mono-label text-[11px] uppercase text-limefront">Movimento Anti-Bullshit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Pillars of Sobre Nós -->
+        <div class="mt-10 grid gap-4 border-t border-white/10 pt-10 sm:grid-cols-3">
+          <div class="interactive-card rounded-2xl border border-white/10 bg-obsidian/50 p-5" data-reveal style="--reveal-delay:0ms">
+            <span class="font-mono-label text-[10px] uppercase text-limefront">01 • Sem Pirotecnia</span>
+            <p class="mt-2 text-sm leading-relaxed text-alabaster/80">Combatemos modismos, promessas vazias e fórmulas mágicas que desgastam a profissão.</p>
+          </div>
+          <div class="interactive-card rounded-2xl border border-white/10 bg-obsidian/50 p-5" data-reveal style="--reveal-delay:120ms">
+            <span class="font-mono-label text-[10px] uppercase text-limefront">02 • Além da Agenda Lotada</span>
+            <p class="mt-2 text-sm leading-relaxed text-alabaster/80">Sucesso real une reconhecimento técnico, impacto na vida do paciente e tempo de qualidade.</p>
+          </div>
+          <div class="interactive-card rounded-2xl border border-white/10 bg-obsidian/50 p-5" data-reveal style="--reveal-delay:240ms">
+            <span class="font-mono-label text-[10px] uppercase text-limefront">03 • Metodologia Validada</span>
+            <p class="mt-2 text-sm leading-relaxed text-alabaster/80">Estratégia e orientação já testadas por mais de 1.000 nutricionistas em todo o Brasil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENTORS -->
+    <section id="mentores" class="bg-alabaster py-20 text-ink sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Mentors Interactive Switcher -->
+        <div data-reveal>
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span class="font-mono-label text-xs font-semibold uppercase text-forest">Nossos Mentores</span>
+              <h2 class="font-display mt-2 text-3xl font-bold text-ink sm:text-4xl">Quem está no Front com você</h2>
+            </div>
+            <div id="mentorTabs" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="mentorPanel" class="mt-8 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS & TESTIMONIALS -->
+    <section id="resultados" class="border-y border-white/10 bg-obsidian py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+          <div class="max-w-2xl">
+            <span class="font-mono-label text-xs uppercase text-limefront">Prova Real</span>
+            <h2 class="font-display mt-3 text-3xl font-bold text-alabaster sm:text-4xl">
+              Resultados de quem aplicou o método
+            </h2>
+            <p class="mt-3 text-sm text-alabaster/70 sm:text-base">
+              Depoimentos reais de Frontcampers e alunos da comunidade Nutri no Front — inclusive quem começou no interior e com perfil pequeno.
+            </p>
+          </div>
+          <div class="inline-flex rounded-xl border border-white/15 bg-forest/70 p-1">
+            <button id="filterComunidade" type="button" class="rounded-lg bg-limefront px-4 py-2 text-xs font-bold text-obsidian transition">
+              Vídeos Originais (9)
+            </button>
+            <button id="filterFrontcampers" type="button" class="rounded-lg px-4 py-2 text-xs font-semibold text-alabaster/75 transition hover:text-alabaster">
+              Frontcampers (3)
+            </button>
+          </div>
+        </div>
+
+        <div id="testimonialsGrid" class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- INVESTMENT + INTERACTIVE PAYBACK SIMULATOR -->
+    <section id="investimento" class="bg-alabaster py-20 text-ink sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-stretch">
+          <!-- Interactive Payback Calculator -->
+          <div data-reveal="left" class="interactive-card flex flex-col justify-between rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8 lg:col-span-6">
+            <div>
+              <span class="font-mono-label inline-flex items-center gap-1.5 rounded-full bg-forest/10 px-3 py-1 text-[11px] font-semibold uppercase text-forest">
+                <i data-lucide="calculator" class="h-3.5 w-3.5"></i>
+                Simulador de Retorno
+              </span>
+              <h2 class="font-display mt-4 text-2xl font-bold text-ink sm:text-3xl">
+                Se você captar UM paciente por mês, o investimento já se paga.
+              </h2>
+              <p class="mt-2 text-sm text-muted">
+                Ajuste o ticket do seu acompanhamento e a quantidade de novos pacientes mensais para comparar com a parcela de <strong class="text-ink">R$ 166,42/mês</strong>.
+              </p>
+
+              <!-- Sliders -->
+              <div class="mt-7 space-y-6 rounded-xl bg-obsidian p-5 text-alabaster">
+                <div>
+                  <div class="flex items-center justify-between text-sm">
+                    <label for="ticketRange" class="text-alabaster/80">Ticket médio por paciente</label>
+                    <span id="ticketVal" class="font-mono-label font-semibold text-limefront">R$ 350</span>
+                  </div>
+                  <input id="ticketRange" type="range" min="180" max="800" step="10" value="350" class="mt-3 w-full" />
+                  <div class="mt-1 flex justify-between text-[11px] text-alabaster/45">
+                    <span>R$ 180</span>
+                    <span>R$ 500</span>
+                    <span>R$ 800</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between text-sm">
+                    <label for="patientsRange" class="text-alabaster/80">Novos pacientes por mês</label>
+                    <span id="patientsVal" class="font-mono-label font-semibold text-limefront">4 pacientes</span>
+                  </div>
+                  <input id="patientsRange" type="range" min="1" max="15" step="1" value="4" class="mt-3 w-full" />
+                  <div class="mt-1 flex justify-between text-[11px] text-alabaster/45">
+                    <span>1 paciente</span>
+                    <span>8 pacientes</span>
+                    <span>15 pacientes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Readout -->
+            <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div class="rounded-xl border border-ink/10 bg-alabaster p-3.5">
+                <p class="text-[11px] font-medium text-muted">Faturamento/mês</p>
+                <p id="simRevenue" class="font-display mt-1 text-lg font-bold text-ink">R$ 1.400</p>
+              </div>
+              <div class="rounded-xl border border-ink/10 bg-alabaster p-3.5">
+                <p class="text-[11px] font-medium text-muted">Após parcela</p>
+                <p id="simNet" class="font-display mt-1 text-lg font-bold text-forest">R$ 1.233,58</p>
+              </div>
+              <div class="col-span-2 rounded-xl border border-forest/20 bg-forest/10 p-3.5 sm:col-span-1">
+                <p class="text-[11px] font-medium text-forest">Paga o ano todo</p>
+                <p id="simPayback" class="font-display mt-1 text-lg font-bold text-forest">6 pacientes</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Offer Card -->
+          <div data-reveal="right" class="interactive-card flex flex-col justify-between rounded-2xl border border-limefront/30 bg-obsidian p-6 text-alabaster shadow-xl sm:p-8 lg:col-span-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="font-mono-label rounded-full bg-limefront/15 px-3 py-1 text-[11px] font-semibold uppercase text-limefront">
+                  Inscrição Frontcamp
+                </span>
+                <!-- Billing Toggle -->
+                <div class="inline-flex rounded-lg border border-white/15 bg-white/5 p-0.5 text-xs">
+                  <button id="billInstallmentBtn" type="button" class="rounded-md bg-limefront px-3 py-1 font-bold text-obsidian transition">12x Parcelado</button>
+                  <button id="billCashBtn" type="button" class="rounded-md px-3 py-1 font-medium text-alabaster/70 transition hover:text-alabaster">À vista</button>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <p id="priceSub" class="text-sm text-alabaster/65">12x mensais de</p>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span id="priceMain" class="font-display text-4xl font-bold text-alabaster sm:text-5xl">R$ 166,42</span>
+                </div>
+                <p id="priceAlt" class="mt-2 text-xs text-limefront">ou R$ 1.997 à vista</p>
+              </div>
+
+              <ul class="mt-7 space-y-3 border-t border-white/10 pt-6 text-sm text-alabaster/85">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-limefront"></i>
+                  <span><strong>1 ano de acesso completo</strong> a todos os 6 módulos gravados</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-limefront"></i>
+                  <span><strong>Encontro ao vivo mensal</strong> diretamente com Lucas Ribeiro</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-limefront"></i>
+                  <span>Roteiros de vendas validados, estrutura de precificação e gestão</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-limefront"></i>
+                  <span><strong>15 dias de garantia incondicional</strong> para testar sem risco</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 space-y-3">
+              <button id="offerEnrollBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl bg-limefront px-6 py-4 text-sm font-bold uppercase tracking-wide text-obsidian transition hover:bg-limehover">
+                <span>Entrar no Frontcamp</span>
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </button>
+              <button id="openCompareModalBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-xs font-semibold text-alabaster/85 transition hover:border-white/30 hover:bg-white/10">
+                <span>Prefere acompanhamento semanal? Comparar com a Mentoria</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & FRONTCAMP VS MENTORIA -->
+    <section id="duvidas" class="border-t border-white/10 bg-obsidian py-20 sm:py-24">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center" data-reveal>
+          <span class="font-mono-label text-xs uppercase text-limefront">Respondendo suas dúvidas</span>
+          <h2 class="font-display mt-3 text-3xl font-bold text-alabaster sm:text-4xl">Perguntas Frequentes</h2>
+        </div>
+
+        <div id="faqList" class="mt-10 space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-forest/40 py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-alabaster/60 sm:flex-row sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display text-sm font-bold text-alabaster">FRONTCAMP</span>
+        <span>•</span>
+        <span>Nutri no Front | Todos os direitos reservados.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button id="footerBrandBookBtn" type="button" class="text-limefront hover:underline">Conceito do Rebranding</button>
+        <button id="footerPrivacyBtn" type="button" class="hover:text-alabaster">Políticas de Privacidade</button>
+        <button id="footerTermsBtn" type="button" class="hover:text-alabaster">Termos de Uso</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: BRAND BOOK / REBRANDING CONCEPT -->
+  <div id="brandBookModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fade-in max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-obsidian p-6 text-alabaster shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="font-mono-label text-[11px] uppercase text-limefront">Sistema de Rebranding</span>
+          <h3 class="font-display mt-1 text-2xl font-bold">Nutri no Front — Precisão Tática + Prestígio Clínico</h3>
+        </div>
+        <button id="closeBrandBookBtn" type="button" aria-label="Fechar Brand Book" class="rounded-lg border border-white/15 p-2 text-alabaster/70 hover:text-alabaster">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div class="mt-6 space-y-6">
+        <!-- Rationale -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+            <p class="font-mono-label text-[11px] uppercase text-alabaster/55">Antes (Diagnóstico)</p>
+            <p class="mt-2 text-sm text-alabaster/80">Estética típica de página de captura/infoproduto com texto corrido, metáfora militar literal (emoji de capacete) e pouca hierarquia visual entre prova social, grade e oferta.</p>
+          </div>
+          <div class="rounded-xl border border-limefront/30 bg-forest/70 p-4">
+            <p class="font-mono-label text-[11px] uppercase text-limefront">Depois (Nova Direção)</p>
+            <p class="mt-2 text-sm text-alabaster/90">Identidade editorial de aceleradora clínica de alto padrão: ritmo de contraste claro/escuro, monograma geométrico próprio, simulador de ROI real e trilha explorável sem perder o tom anti-bullshit.</p>
+          </div>
+        </div>
+
+        <!-- Copyable Palette -->
+        <div>
+          <p class="font-mono-label text-[11px] uppercase text-alabaster/60">Paleta Oficial (clique para copiar o HEX)</p>
+          <div id="paletteGrid" class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5"></div>
+        </div>
+
+        <!-- Typography -->
+        <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+          <p class="font-mono-label text-[11px] uppercase text-alabaster/60">Sistema Tipográfico</p>
+          <div class="mt-3 grid gap-3 sm:grid-cols-3">
+            <div>
+              <p class="font-display text-lg font-bold text-alabaster">Space Grotesk</p>
+              <p class="text-xs text-alabaster/60">Headlines & autoridade</p>
+            </div>
+            <div>
+              <p class="text-lg font-semibold text-alabaster">Inter</p>
+              <p class="text-xs text-alabaster/60">Leitura longa & UI limpa</p>
+            </div>
+            <div>
+              <p class="font-mono-label text-base font-medium text-limefront">JetBrains Mono</p>
+              <p class="text-xs text-alabaster/60">Módulos, preços & dados</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ENROLLMENT PREVIEW -->
+  <div id="enrollModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fade-in w-full max-w-lg rounded-2xl border border-limefront/30 bg-obsidian p-6 text-alabaster shadow-2xl sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono-label text-[11px] uppercase text-limefront">Pré-inscrição • Frontcamp</span>
+          <h3 class="font-display mt-1 text-2xl font-bold">Garanta sua vaga no Front</h3>
+        </div>
+        <button id="closeEnrollBtn" type="button" aria-label="Fechar inscrição" class="rounded-lg border border-white/15 p-2 text-alabaster/70 hover:text-alabaster">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <form id="enrollForm" class="mt-5 space-y-4">
+        <div>
+          <label for="leadName" class="block text-xs font-medium text-alabaster/75">Seu nome completo</label>
+          <input id="leadName" type="text" required placeholder="Ex.: Mariana Silva" class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-alabaster placeholder:text-alabaster/35 focus:border-limefront focus:outline-none" />
+        </div>
+        <div>
+          <label for="leadEmail" class="block text-xs font-medium text-alabaster/75">Seu melhor e-mail</label>
+          <input id="leadEmail" type="email" required placeholder="mariana@exemplo.com" class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-alabaster placeholder:text-alabaster/35 focus:border-limefront focus:outline-none" />
+        </div>
+        <div>
+          <label for="leadStage" class="block text-xs font-medium text-alabaster/75">Seu momento atual na Nutrição</label>
+          <select id="leadStage" class="mt-1.5 w-full rounded-xl border border-white/15 bg-forest px-3.5 py-2.5 text-sm text-alabaster focus:border-limefront focus:outline-none">
+            <option value="Estudante no último semestre">Estudante no último semestre</option>
+            <option value="Recém-formado(a)">Recém-formado(a)</option>
+            <option value="Já atendo, mas quero estruturar e crescer">Já atendo, mas quero estruturar e crescer</option>
+          </select>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-forest/60 p-3.5 text-xs text-alabaster/80">
+          <div class="flex items-center justify-between">
+            <span>Condição selecionada:</span>
+            <strong id="modalPlanSummary" class="font-mono-label text-limefront">12x de R$ 166,42</strong>
+          </div>
+          <p class="mt-1 text-alabaster/55">1 ano de acesso completo + 15 dias de garantia incondicional.</p>
+        </div>
+
+        <button type="submit" class="w-full rounded-xl bg-limefront py-3.5 text-sm font-bold uppercase tracking-wide text-obsidian transition hover:bg-limehover">
+          Simular Inscrição no Frontcamp
+        </button>
+      </form>
+
+      <div id="enrollSuccess" class="mt-5 hidden rounded-xl border border-limefront/35 bg-forest/80 p-5 text-center">
+        <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-limefront/20 text-limefront">
+          <i data-lucide="check" class="h-6 w-6"></i>
+        </div>
+        <h4 class="font-display mt-3 text-lg font-bold text-alabaster">Pré-inscrição simulada com sucesso!</h4>
+        <p id="enrollSuccessMsg" class="mt-1.5 text-xs leading-relaxed text-alabaster/75"></p>
+        <button id="resetEnrollBtn" type="button" class="mt-4 rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-alabaster hover:bg-white/10">
+          Voltar à página
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: FRONTCAMP VS MENTORIA COMPARISON -->
+  <div id="compareModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fade-in w-full max-w-2xl rounded-2xl border border-white/15 bg-obsidian p-6 text-alabaster shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="font-mono-label text-[11px] uppercase text-limefront">Qual programa escolher?</span>
+          <h3 class="font-display mt-1 text-2xl font-bold">Frontcamp vs. Mentoria</h3>
+        </div>
+        <button id="closeCompareBtn" type="button" aria-label="Fechar comparativo" class="rounded-lg border border-white/15 p-2 text-alabaster/70 hover:text-alabaster">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <p class="mt-4 text-sm text-alabaster/75">
+        Ambos compartilham a mesma base metodológica do Nutri no Front. A diferença está na intensidade do acompanhamento.
+      </p>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-limefront/35 bg-forest/70 p-5">
+          <span class="font-mono-label text-[10px] uppercase text-limefront">Programa de Entrada</span>
+          <h4 class="font-display mt-1 text-xl font-bold">Frontcamp</h4>
+          <ul class="mt-4 space-y-2.5 text-xs text-alabaster/85">
+            <li>• Ideal para estudantes no último semestre, recém-formados ou início de jornada</li>
+            <li>• Encontros ao vivo <strong>mensais</strong> com Lucas Ribeiro</li>
+            <li>• Trilha completa de 6 módulos gravados por 1 ano</li>
+            <li>• Investimento: <strong>12x de R$ 166,42</strong> (ou R$ 1.997 à vista)</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-white/15 bg-white/5 p-5">
+          <span class="font-mono-label text-[10px] uppercase text-alabaster/60">Acompanhamento Próximo</span>
+          <h4 class="font-display mt-1 text-xl font-bold">Mentoria</h4>
+          <ul class="mt-4 space-y-2.5 text-xs text-alabaster/80">
+            <li>• Ideal para quem quer acelerar ainda mais rápido ou já está em estágio avançado</li>
+            <li>• Encontros ao vivo <strong>semanais</strong></li>
+            <li>• Equipe mais próxima e suporte mais frequente</li>
+            <li>• Aplicação direta com o time Nutri no Front</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap justify-end gap-2.5">
+        <button id="chooseFrontcampFromCompare" type="button" class="rounded-xl bg-limefront px-5 py-2.5 text-xs font-bold uppercase text-obsidian hover:bg-limehover">
+          Quero o Frontcamp
+        </button>
+        <button id="closeCompareFooterBtn" type="button" class="rounded-xl border border-white/15 px-5 py-2.5 text-xs font-semibold text-alabaster hover:bg-white/10">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: LEGAL INFO -->
+  <div id="legalModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fade-in w-full max-w-md rounded-2xl border border-white/15 bg-obsidian p-6 text-alabaster shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 id="legalTitle" class="font-display text-lg font-bold">Informações Legais</h3>
+        <button id="closeLegalBtn" type="button" aria-label="Fechar" class="rounded-lg border border-white/15 p-1.5 text-alabaster/70 hover:text-alabaster">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <p id="legalBody" class="mt-4 text-sm leading-relaxed text-alabaster/75"></p>
+      <div class="mt-5 flex justify-end">
+        <button id="okLegalBtn" type="button" class="rounded-lg bg-limefront px-4 py-2 text-xs font-bold text-obsidian">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- GROUNDED DATA ---
+    const MODULES = [
+      {
+        id: 'mod-1',
+        code: '01',
+        title: 'Aprendendo a atender',
+        tags: ['BOAS PRÁTICAS', 'ATENDIMENTO'],
+        summary: 'Tudo que você precisa para estruturar um acompanhamento de sucesso. Da condução da primeira consulta até a organização do suporte e elaboração do plano alimentar.',
+        focus: 'Conduzir consultas com segurança clínica desde o primeiro paciente e entregar acompanhamento que gera aderência.'
+      },
+      {
+        id: 'mod-2',
+        code: '02',
+        title: 'Arrumando a casa',
+        tags: ['TEORIA', 'PESQUISA', 'MERCADO'],
+        summary: 'É hora de escolher qual público atender, quanto cobrar pelo seu acompanhamento e como se posicionar nas redes sociais. Entregaremos o passo a passo para você entrar de vez no mercado.',
+        focus: 'Definir nicho, precificação justa e posicionamento profissional antes de sair divulgando.'
+      },
+      {
+        id: 'mod-3',
+        code: '03',
+        title: 'Seus primeiros pacientes',
+        tags: ['PRÁTICA', 'ESTRATÉGIA', 'CAPTAÇÃO'],
+        summary: 'Você conhecerá as estratégias de captação de pacientes mais poderosas para quem está começando.',
+        focus: 'Gerar demanda real nos primeiros meses sem depender apenas de um Instagram grande.'
+      },
+      {
+        id: 'mod-4',
+        code: '04',
+        title: 'Estrutura de vendas',
+        tags: ['VENDAS', 'ORGANIZAÇÃO', 'ROTEIROS'],
+        summary: 'Ensinaremos você a apresentar seu trabalho sem parecer chato ou desesperado. Você terá acesso aos roteiros de vendas mais validados aqui no Nutri no Front.',
+        focus: 'Converter interessados em pacientes pagantes usando roteiros éticos e validados.'
+      },
+      {
+        id: 'mod-5',
+        code: '05',
+        title: 'Organização e gestão',
+        tags: ['PROCESSOS', 'ESTRUTURA'],
+        summary: 'Contabilidade, organização de agenda e processos para organizar seu contato com o paciente. Tudo isso estruturado para você não perder tempo cometendo erros que só trazem dor de cabeça.',
+        focus: 'Criar bastidores organizados para que o crescimento da agenda não vire caos.'
+      },
+      {
+        id: 'mod-6',
+        code: '06',
+        title: 'Atraindo pacientes todos os dias',
+        tags: ['ESCALA', 'VENDAS', 'MARKETING'],
+        summary: 'Agora é hora de criar uma estrutura de marketing que atraia pacientes com previsibilidade todos os dias.',
+        focus: 'Construir previsibilidade comercial e fluxo contínuo de novos agendamentos.'
+      }
+    ];
+
+    const MENTORS = [
+      {
+        id: 'filipe',
+        initials: 'FT',
+        photo: 'https://nutrinofront.com.br/wp-content/uploads/2026/05/Filipebio3.png',
+        name: 'Filipe Testoni',
+        badge: 'O Nutri de Consultório',
+        role: 'Fundador do Nutri no Front',
+        bio: 'Fundou o Nutri no Front e é o nosso nutri de consultório, que além de já ter percorrido todo o caminho para viver muito bem da profissão, continua com a mão na massa, à frente de uma equipe de nutricionistas. Além disso, é professor de pós-graduação, autor, palestrante, consultor na indústria de suplementos e nutricionista de atletas de alto rendimento.',
+        note: 'Eleito pelos alunos (democraticamente) como o maior rabugento entre os mentores.'
+      },
+      {
+        id: 'lucas',
+        initials: 'LR',
+        photo: 'https://nutrinofront.com.br/wp-content/uploads/2026/05/Lucasbio3.png',
+        name: 'Lucas Ribeiro',
+        badge: 'O Gênio da Nutrição',
+        role: 'Mentor do Encontro Ao Vivo Mensal • Criador do Nutrihub',
+        bio: 'O maior nerd do mundo. Criador do Nutrihub, plataforma para estudantes e nutricionistas se aprofundarem nos mais diversos temas da nutrição. Juntou-se ao Front para assumir o comando da plataforma e garantir a entrega dos melhores conteúdos técnicos e ferramentas de gestão que todo profissional precisa.',
+        note: 'Não tem nada de rabugento, é o mais fofo de todos os mentores e adora ser chamado de "gênio da nutrição" (contém ironia).'
+      },
+      {
+        id: 'vini',
+        initials: 'VB',
+        photo: 'https://nutrinofront.com.br/wp-content/uploads/2026/05/Vinibio2.png',
+        name: 'Vinícius Borges',
+        badge: 'O Cara do Marketing',
+        role: 'Head de Marketing • Nutri no Front e Amplinutri',
+        bio: 'Sabe tudo de Marketing! Apesar de formado em nutrição, brilhou mesmo ajudando outros profissionais a crescerem dentro da profissão. Hoje, é head de marketing do Nutri no Front e Amplinutri. Na mentoria, é responsável por ajudar os alunos a converterem todo o seu conhecimento técnico em resultados de venda.',
+        note: 'Está se esforçando para ocupar o posto do Filipe como o maior de todos os rabugentos.'
+      }
+    ];
+
+    const TESTIMONIALS = {
+      frontcampers: [
+        {
+          name: 'Melice Canez',
+          role: 'Nutricionista • Frontcamper',
+          highlight: '6K/mês em poucos meses',
+          quote: 'O Front me ajudou muito! Foi com eles que aprendi a precificar, a vender o meu peixe, a saber me posicionar… Eles são humanos, pegam da tua mão, falam a verdade na tua cara e te apoiam. Em alguns meses de formada, eu já alcancei os 6K no mês e sei que isso é só o início.'
+        },
+        {
+          name: 'Graziele Marques',
+          role: 'Nutricionista • Frontcamper',
+          highlight: 'Saiu do CLT no 1º dia de formada',
+          quote: 'Entrar pro FrontCamp foi uma das melhores escolhas que fiz na minha vida profissional. A estrutura que aprendi com os meninos me proporcionou sair do CLT desde o primeiro dia de formada e me dedicar 100% na nutrição. Não é milagre: com dedicação, prática e constância, os resultados aparecem.'
+        },
+        {
+          name: 'Rafael Lins Dos Santos',
+          role: 'Nutricionista • Frontcamper',
+          highlight: '9 pacientes • R$ 5.440 no 1º mês',
+          quote: 'Sou bem low profile, meu Instagram tem cerca de 250 seguidores e moro em cidade do interior. Imaginava que levaria meses até ter pacientes de verdade. Mas nesse primeiro mês consegui captar 9 pacientes e fechar um faturamento de R$ 5.440,00.'
+        }
+      ],
+      comunidade: [
+        { id: 'vid-amanda', name: 'Amanda', role: 'Comunidade Front', highlight: '40k no 1º mês de formada', quote: 'Fez transição de carreira com o auxílio do Front e alcançou 40k de faturamento no primeiro mês de formada.', videoUrl: 'https://player.scaleup.com.br/embed/7def61efb9a4fab1294403cbf9e21768cf07694b' },
+        { id: 'vid-arthur', name: 'Arthur Motta', role: 'Comunidade Front', highlight: '0 aos 20k em menos de 1 ano', quote: 'Entrou no Front como recém-formado e em menos de um ano saiu do 0 aos 20k de faturamento, além de aprender a atender seguindo o modelo.', videoUrl: 'https://player.scaleup.com.br/embed/ec79c6ebcda414127cf45219487b8536efb551ca' },
+        { id: 'vid-beatriz', name: 'Beatriz Oliveira', role: 'Comunidade Front', highlight: '100% dedicada à nutrição', quote: 'Saiu do CLT e hoje vive exclusivamente da nutrição, com uma comunidade de pacientes engajados e constante crescimento.', videoUrl: 'https://player.scaleup.com.br/embed/604f6a5da8861d865f3f911f8257bf7aa374c5e6' },
+        { id: 'vid-brenda', name: 'Brenda Moreira', role: 'Comunidade Front', highlight: 'Mentoria', quote: '“Meu único arrependimento é de não ter entrado antes para a mentoria.”', videoUrl: 'https://player.scaleup.com.br/embed/b76c29c01c89ab9b486147636da38f75c18d7aed' },
+        { id: 'vid-giulia', name: 'Giulia', role: 'Comunidade Front', highlight: 'Do zero ao consultório', quote: 'Saiu da faculdade sem experiência de consultório e sobre como gerir a carreira. Aprendeu tudo no Front e hoje vive da nutrição.', videoUrl: 'https://player.scaleup.com.br/embed/cf9a0a39a2479c60ee3a700ce6c9988c12a96552' },
+        { id: 'vid-igor-c', name: 'Igor Coran', role: 'Comunidade Front', highlight: 'Estabilidade familiar', quote: '“A comunidade do Front suportou o crescimento da minha família e do meu lar.”', videoUrl: 'https://player.scaleup.com.br/embed/251dac8d750d648d2b86a3eca934a889e1c2a4d9' },
+        { id: 'vid-igor-d', name: 'Igor Dutra', role: 'Comunidade Front', highlight: 'Tudo em um só lugar', quote: 'Sentia que sempre estava em busca de algo novo e na mentoria encontrou tudo em um só lugar. Entrar para o Front foi a melhor decisão que tomou na vida.', videoUrl: 'https://player.scaleup.com.br/embed/270d6a49e673023aec89824103fc688da8da1cdc' },
+        { id: 'vid-julia', name: 'Júlia Mathidios', role: 'Comunidade Front', highlight: 'Captação previsível', quote: 'Tinha muita dificuldade em captar pacientes e após entrar para o Front conseguiu criar uma estrutura previsível para seu crescimento.', videoUrl: 'https://player.scaleup.com.br/embed/ae0e974d901ab3adfd32388a92490a8b74cd131d' },
+        { id: 'vid-rafaela', name: 'Rafaela Garcia', role: 'Comunidade Front', highlight: 'Conteúdo natural', quote: 'O Nutri no Front ajudou a produzir conteúdo e se conectar com as pessoas de forma mais natural, proporcionando estabilidade financeira e sucesso profissional.', videoUrl: 'https://player.scaleup.com.br/embed/197a0b331890c17b43adbca3f86d8b6c22a4ba57' }
+      ]
+    };
+
+    const FAQS = [
+      {
+        q: 'Qual a diferença do Frontcamp para a mentoria?',
+        a: 'O Frontcamp e a mentoria compartilham a mesma base metodológica. A diferença é a intensidade do acompanhamento: no Frontcamp você tem acesso por 1 ano às aulas gravadas e um encontro ao vivo mensal com Lucas Ribeiro. Na mentoria, os encontros são semanais, a equipe está mais próxima e o suporte é mais frequente — indicado para quem quer acelerar ainda mais rápido ou já está em um estágio mais avançado da carreira.'
+      },
+      {
+        q: 'Para quem o Frontcamp foi criado?',
+        a: 'Para quem está começando na Nutrição — seja estudante no último semestre, recém-formado ou profissional que sente que está travado no início da jornada clínica e precisa de método para estruturar consultório, vendas e gestão.'
+      },
+      {
+        q: 'Por quanto tempo tenho acesso e como funcionam os encontros ao vivo?',
+        a: 'Você tem 1 ano de acesso completo a todos os 6 módulos gravados e materiais do programa, além de um encontro ao vivo mensal diretamente com Lucas Ribeiro, seu mentor.'
+      },
+      {
+        q: 'Como funciona a garantia de 15 dias?',
+        a: 'Você conta com 15 dias de garantia incondicional a partir da inscrição para conhecer a plataforma, assistir às aulas e validar se a metodologia faz sentido para o seu momento.'
+      }
+    ];
+
+    const PALETTE = [
+      { name: 'Obsidian', hex: '#0B100E', text: '#F5F3EC' },
+      { name: 'Deep Forest', hex: '#14241D', text: '#F5F3EC' },
+      { name: 'Front Lime', hex: '#C2E553', text: '#0B100E' },
+      { name: 'Alabaster', hex: '#F5F3EC', text: '#0B100E' },
+      { name: 'Travertine', hex: '#E6E1D3', text: '#0B100E' }
+    ];
+
+    const PROGRAM_PILLARS = {
+      after: [
+        { num: '01', icon: 'users', title: 'Captação sem refém de algoritmo', desc: 'Como captar os primeiros pacientes sem depender só do Instagram ou de viralizar.', badge: 'Previsibilidade', wide: false },
+        { num: '02', icon: 'handshake', title: 'Venda ética e natural', desc: 'Como apresentar seu trabalho e fechar acompanhamentos sem sentir que está forçando ou incomodando.', badge: 'Roteiros Validados', wide: false },
+        { num: '03', icon: 'clipboard-check', title: 'Planos que geram aderência', desc: 'Como montar planos de acompanhamento que geram resultado de verdade e fidelizam o paciente.', badge: 'Resultado Clínico', wide: false },
+        { num: '04', icon: 'shield-check', title: 'Segurança desde a 1ª consulta', desc: 'Como conduzir consultas com confiança clínica e postura profissional desde o primeiro atendimento.', badge: 'Confiança Clínica', wide: false },
+        { num: '05', icon: 'workflow', title: 'Operação pronta para escalar sem caos', desc: 'Como estruturar agenda, processos, suporte e gestão para crescer com qualidade de vida.', badge: 'Gestão & Rotina', wide: true }
+      ],
+      before: [
+        { num: '01', icon: 'alert-circle', title: 'Refém de postar todo dia sem retorno', desc: 'Passar horas criando conteúdo aleatório no Instagram sem transformar seguidores em pacientes.', badge: 'Sem estratégia', wide: false },
+        { num: '02', icon: 'alert-circle', title: 'Medo de falar o preço no WhatsApp', desc: 'Enviar o valor da consulta de forma insegura e levar vácuo sem saber como conduzir a conversa.', badge: 'Insegurança', wide: false },
+        { num: '03', icon: 'alert-circle', title: 'Consultas avulsas que não retornam', desc: 'Entregar apenas um cardápio pontual sem plano de acompanhamento estruturado.', badge: 'Baixa retenção', wide: false },
+        { num: '04', icon: 'alert-circle', title: 'Travamento no primeiro atendimento', desc: 'Sair da faculdade sabendo bioquímica, mas sem roteiro prático para conduzir a consulta.', badge: 'Lacuna da faculdade', wide: false },
+        { num: '05', icon: 'alert-circle', title: 'Improviso financeiro e agenda bagunçada', desc: 'Misturar finanças, perder tempo com burocracia e sentir que o consultório não anda.', badge: 'Desorganização', wide: true }
+      ]
+    };
+
+    // --- APP STATE ---
+    const state = {
+      programMode: 'after',
+      activeModuleIndex: 0,
+      priorityModules: new Set(),
+      activeMentorId: 'lucas',
+      mentorTransitionDir: 'right',
+      testimonialFilter: 'comunidade',
+      loadedVideos: new Set(['vid-amanda', 'vid-arthur', 'vid-beatriz']),
+      billingMode: 'installment',
+      openFaqIndex: 0
+    };
+
+    // --- HELPERS ---
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`Cor ${text} copiada!`)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`Cor ${text} copiada!`);
+    }
+
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // --- RENDER PROGRAM PILLARS (BENTO + LIVE MORPHING ROUTINE SIMULATOR) ---
+    function renderProgramPillars() {
+      const grid = document.getElementById('programPillarsGrid');
+      const items = PROGRAM_PILLARS[state.programMode];
+      const isAfter = state.programMode === 'after';
+      const afterBtn = document.getElementById('progModeAfter');
+      const beforeBtn = document.getElementById('progModeBefore');
+      const card = document.getElementById('progFeaturedCard');
+      const eyebrow = document.getElementById('progCardEyebrow');
+      const title = document.getElementById('progCardTitle');
+      const agendaEl = document.getElementById('progAgendaMockup');
+      const chatEl = document.getElementById('progChatMockup');
+      const s1v = document.getElementById('progStat1Val');
+      const s1l = document.getElementById('progStat1Lbl');
+      const s2v = document.getElementById('progStat2Val');
+      const s2l = document.getElementById('progStat2Lbl');
+
+      if (isAfter) {
+        afterBtn.className = 'rounded-lg bg-forest px-4 py-2 text-xs font-bold text-limefront shadow-sm transition';
+        beforeBtn.className = 'rounded-lg px-4 py-2 text-xs font-semibold text-ink/70 transition hover:text-ink';
+        if (card) { card.classList.remove('border-red-400/25', 'bg-[#161213]', 'border-ink/10'); card.classList.add('border-limefront/25', 'bg-forest', 'is-visible'); }
+        if (eyebrow) {
+          eyebrow.className = 'font-mono-label inline-flex items-center gap-1.5 rounded-full bg-limefront/15 px-3 py-1 text-[10px] font-bold uppercase text-limefront';
+          eyebrow.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-limefront"></span>Iniciando com o Frontcamp';
+        }
+        if (title) title.textContent = 'Consultório organizado, agenda previsível e venda sem desconforto';
+        if (agendaEl) {
+          agendaEl.innerHTML = `
+            <div class="fade-in">
+              <div class="flex items-center justify-between text-[10px] font-mono-label uppercase text-alabaster/60">
+                <span>Agenda Semanal Estruturada</span>
+                <span class="text-limefront">92% ocupação saudável</span>
+              </div>
+              <div class="mt-3 grid grid-cols-5 gap-1.5 text-center">
+                <div class="rounded-lg bg-limefront/20 border border-limefront/40 p-2"><p class="font-mono-label text-[9px] text-limefront">SEG</p><p class="mt-1 text-xs font-bold text-alabaster">3x</p></div>
+                <div class="rounded-lg bg-limefront/15 border border-limefront/30 p-2"><p class="font-mono-label text-[9px] text-limefront">TER</p><p class="mt-1 text-xs font-bold text-alabaster">2x</p></div>
+                <div class="rounded-lg bg-white/10 border border-white/15 p-2"><p class="font-mono-label text-[9px] text-alabaster/70">QUA</p><p class="mt-1 text-[10px] font-semibold text-limefront">Gestão</p></div>
+                <div class="rounded-lg bg-limefront/20 border border-limefront/40 p-2"><p class="font-mono-label text-[9px] text-limefront">QUI</p><p class="mt-1 text-xs font-bold text-alabaster">4x</p></div>
+                <div class="rounded-lg bg-white/10 border border-white/15 p-2"><p class="font-mono-label text-[9px] text-alabaster/70">SEX</p><p class="mt-1 text-[10px] font-semibold text-alabaster">Livre</p></div>
+              </div>
+            </div>
+          `;
+        }
+        if (chatEl) {
+          chatEl.innerHTML = `
+            <div class="fade-in">
+              <div class="flex items-center justify-between text-[10px] font-mono-label uppercase">
+                <span class="text-limefront">Roteiro de Vendas Frontcamp</span>
+                <span class="text-alabaster/50">WhatsApp</span>
+              </div>
+              <div class="mt-2.5 rounded-xl bg-forest/90 border border-limefront/25 p-3 text-xs text-alabaster/90">
+                “Adorei como você explicou o acompanhamento! Pode me mandar o link pra fechar o plano trimestral?”
+              </div>
+            </div>
+          `;
+        }
+        if (s1v) { s1v.textContent = '1 Ano + Ao Vivo'; s1v.className = 'font-display text-lg font-bold text-limefront'; }
+        if (s1l) s1l.textContent = 'Encontro mensal c/ Lucas';
+        if (s2v) { s2v.textContent = 'Previsibilidade'; s2v.className = 'font-display text-lg font-bold text-alabaster'; }
+        if (s2l) s2l.textContent = 'Operação sem caos';
+      } else {
+        beforeBtn.className = 'rounded-lg bg-ink px-4 py-2 text-xs font-bold text-alabaster shadow-sm transition';
+        afterBtn.className = 'rounded-lg px-4 py-2 text-xs font-semibold text-ink/70 transition hover:text-ink';
+        if (card) { card.classList.remove('border-limefront/25', 'bg-forest', 'border-ink/10'); card.classList.add('border-red-400/25', 'bg-[#161213]', 'is-visible'); }
+        if (eyebrow) {
+          eyebrow.className = 'font-mono-label inline-flex items-center gap-1.5 rounded-full bg-red-500/15 px-3 py-1 text-[10px] font-bold uppercase text-red-300';
+          eyebrow.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-red-400"></span>Iniciando sem método';
+        }
+        if (title) title.textContent = 'Improviso diário, agenda vazia e insegurança ao passar o preço';
+        if (agendaEl) {
+          agendaEl.innerHTML = `
+            <div class="fade-in">
+              <div class="flex items-center justify-between text-[10px] font-mono-label uppercase text-alabaster/55">
+                <span>Agenda Semanal no Improviso</span>
+                <span class="text-red-300">Sem previsibilidade</span>
+              </div>
+              <div class="mt-3 grid grid-cols-5 gap-1.5 text-center">
+                <div class="rounded-lg bg-white/5 border border-white/10 p-2"><p class="font-mono-label text-[9px] text-alabaster/45">SEG</p><p class="mt-1 text-xs font-bold text-alabaster/40">0x</p></div>
+                <div class="rounded-lg bg-red-500/10 border border-red-400/25 p-2"><p class="font-mono-label text-[9px] text-red-300">TER</p><p class="mt-1 text-[10px] font-semibold text-red-200">Reels</p></div>
+                <div class="rounded-lg bg-white/5 border border-white/10 p-2"><p class="font-mono-label text-[9px] text-alabaster/45">QUA</p><p class="mt-1 text-xs font-bold text-alabaster/40">0x</p></div>
+                <div class="rounded-lg bg-white/5 border border-white/10 p-2"><p class="font-mono-label text-[9px] text-alabaster/45">QUI</p><p class="mt-1 text-xs font-bold text-alabaster/60">1x</p></div>
+                <div class="rounded-lg bg-red-500/10 border border-red-400/25 p-2"><p class="font-mono-label text-[9px] text-red-300">SEX</p><p class="mt-1 text-[10px] font-semibold text-red-200">Caos</p></div>
+              </div>
+            </div>
+          `;
+        }
+        if (chatEl) {
+          chatEl.innerHTML = `
+            <div class="fade-in">
+              <div class="flex items-center justify-between text-[10px] font-mono-label uppercase">
+                <span class="text-red-300">Sem Estrutura de Vendas</span>
+                <span class="text-alabaster/45">Visto por último ontem</span>
+              </div>
+              <div class="mt-2.5 rounded-xl bg-white/5 border border-red-400/20 p-3 text-xs text-alabaster/65 italic">
+                “Nossa, vou dar uma pensada no valor e qualquer coisa te chamo...” (sem resposta)
+              </div>
+            </div>
+          `;
+        }
+        if (s1v) { s1v.textContent = 'Tentativa e Erro'; s1v.className = 'font-display text-lg font-bold text-red-300'; }
+        if (s1l) s1l.textContent = 'Meses travado sozinho';
+        if (s2v) { s2v.textContent = 'Desgaste'; s2v.className = 'font-display text-lg font-bold text-alabaster/75'; }
+        if (s2l) s2l.textContent = 'Refém do algoritmo';
+      }
+
+      grid.innerHTML = items.map(item => `
+        <div class="interactive-card fade-in flex flex-col justify-between rounded-2xl border p-5 ${
+          item.wide ? 'sm:col-span-2' : ''
+        } ${
+          isAfter
+            ? 'border-ink/10 bg-white hover:border-forest/40'
+            : 'border-ink/15 bg-sand/55'
+        }">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl ${
+              isAfter ? 'bg-forest text-limefront' : 'bg-ink/10 text-ink/70'
+            }">
+              <i data-lucide="${item.icon}" class="h-5 w-5"></i>
+            </div>
+            <span class="font-mono-label rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase ${
+              isAfter ? 'bg-forest/10 text-forest' : 'bg-ink/10 text-ink/65'
+            }">${item.badge}</span>
+          </div>
+          <div class="mt-4">
+            <div class="flex items-baseline gap-2">
+              <span class="font-mono-label text-xs font-bold ${isAfter ? 'text-forest' : 'text-ink/50'}">${item.num}</span>
+              <h4 class="font-display text-base font-bold text-ink">${item.title}</h4>
+            </div>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // --- RENDER STORYTELLING MODULES (SCROLL-BUILT BLUEPRINT) ---
+    function renderModules() {
+      const stackEl = document.getElementById('blueprintStack');
+      const chaptersEl = document.getElementById('storyChaptersList');
+      document.getElementById('priorityCounter').textContent = `${state.priorityModules.size} de ${MODULES.length}`;
+
+      stackEl.innerHTML = MODULES.map((m, idx) => {
+        const isCurrent = idx === state.activeModuleIndex;
+        const isBuilt = idx <= state.activeModuleIndex;
+        const isPriority = state.priorityModules.has(m.id);
+        return `
+          <button type="button" data-jump-idx="${idx}" class="blueprint-block flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-obsidian/50 px-3.5 py-2.5 text-left ${
+            isCurrent ? 'is-current' : isBuilt ? 'is-built' : ''
+          }">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="font-mono-label flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold ${
+                isCurrent ? 'bg-limefront text-obsidian' : isBuilt ? 'bg-limefront/20 text-limefront' : 'bg-white/10 text-alabaster/50'
+              }">${m.code}</span>
+              <span class="font-display truncate text-xs font-bold sm:text-sm ${isBuilt ? 'text-alabaster' : 'text-alabaster/55'}">${m.title}</span>
+            </div>
+            <span class="font-mono-label text-[10px] ${isPriority ? 'text-limefront' : isCurrent ? 'text-limefront' : 'text-alabaster/40'}">
+              ${isPriority ? '★' : isCurrent ? 'ATIVO' : isBuilt ? '✓' : '•'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      chaptersEl.innerHTML = MODULES.map((m, idx) => {
+        const isCurrent = idx === state.activeModuleIndex;
+        const isPassed = idx < state.activeModuleIndex;
+        const isMarked = state.priorityModules.has(m.id);
+        return `
+          <article id="chapter-${idx}" data-chapter-idx="${idx}" class="story-chapter relative rounded-3xl border border-white/12 bg-forest/75 p-6 sm:p-8 ${
+            isCurrent ? 'is-active' : isPassed ? 'is-passed' : ''
+          }">
+            <!-- Timeline Node Dot -->
+            <div class="absolute -left-[45px] top-8 hidden h-5 w-5 items-center justify-center rounded-full border-2 sm:flex ${
+              isCurrent
+                ? 'border-limefront bg-limefront shadow-[0_0_16px_rgba(194,229,83,0.8)]'
+                : isPassed
+                  ? 'border-limefront bg-obsidian'
+                  : 'border-white/25 bg-obsidian'
+            }">
+              <span class="h-1.5 w-1.5 rounded-full ${isCurrent ? 'bg-obsidian' : isPassed ? 'bg-limefront' : 'bg-white/30'}"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono-label rounded-lg bg-limefront/15 px-3 py-1 text-xs font-semibold text-limefront">CAMADA ${m.code} / 06</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${m.tags.map(t => `<span class="font-mono-label rounded-md border border-white/15 bg-obsidian/60 px-2.5 py-1 text-[10px] uppercase text-alabaster/75">${t}</span>`).join('')}
+              </div>
+            </div>
+
+            <h3 class="font-display mt-4 text-2xl font-bold text-alabaster sm:text-3xl">${m.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-alabaster/80 sm:text-base">${m.summary}</p>
+
+            <div class="mt-5 rounded-xl border border-white/10 bg-obsidian/60 p-4">
+              <p class="font-mono-label text-[10px] uppercase text-limefront">O que você destrava aqui</p>
+              <p class="mt-1.5 text-sm text-alabaster/90">${m.focus}</p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+              <button type="button" data-priority-id="${m.id}" class="priority-toggle-btn inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                isMarked
+                  ? 'border-limefront bg-limefront/15 text-limefront'
+                  : 'border-white/20 bg-white/5 text-alabaster hover:border-limefront/50'
+              }">
+                <span>${isMarked ? '★ Prioridade marcada' : '☆ Marcar como prioridade'}</span>
+              </button>
+              <span class="font-mono-label text-[10px] uppercase text-alabaster/45">
+                ${idx < MODULES.length - 1 ? 'Continue rolando ↓' : 'Consultório estruturado ✓'}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateBlueprintProgressUI();
+
+      stackEl.querySelectorAll('[data-jump-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.jumpIdx);
+          state.activeModuleIndex = idx;
+          updateBlueprintProgressUI();
+          const target = document.getElementById(`chapter-${idx}`);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      chaptersEl.querySelectorAll('.priority-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.priorityId;
+          const mod = MODULES.find(x => x.id === id);
+          if (state.priorityModules.has(id)) {
+            state.priorityModules.delete(id);
+            showToast(`Módulo ${mod.code} removido das prioridades.`);
+          } else {
+            state.priorityModules.add(id);
+            showToast(`Módulo ${mod.code} adicionado às suas prioridades!`);
+          }
+          renderModules();
+        });
+      });
+    }
+
+    function updateBlueprintProgressUI() {
+      const idx = state.activeModuleIndex;
+      const pct = Math.round(((idx + 1) / MODULES.length) * 100);
+      const titleEl = document.getElementById('blueprintStageTitle');
+      const pctEl = document.getElementById('blueprintPct');
+      const barEl = document.getElementById('blueprintBar');
+      const railEl = document.getElementById('storyRailFill');
+      if (titleEl) titleEl.textContent = `Camada 0${idx + 1} de 0${MODULES.length}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (railEl) railEl.style.height = `${pct}%`;
+
+      document.querySelectorAll('#blueprintStack [data-jump-idx]').forEach(el => {
+        const i = Number(el.dataset.jumpIdx);
+        el.classList.toggle('is-current', i === idx);
+        el.classList.toggle('is-built', i <= idx && i !== idx);
+      });
+      document.querySelectorAll('#storyChaptersList .story-chapter').forEach(el => {
+        const i = Number(el.dataset.chapterIdx);
+        el.classList.toggle('is-active', i === idx);
+        el.classList.toggle('is-passed', i < idx);
+      });
+    }
+
+    // --- RENDER MENTORS WITH DIRECTIONAL SLIDE & PORTRAIT TRANSITION ---
+    function switchMentor(newId) {
+      if (newId === state.activeMentorId) return;
+      const oldIdx = MENTORS.findIndex(m => m.id === state.activeMentorId);
+      const newIdx = MENTORS.findIndex(m => m.id === newId);
+      state.mentorTransitionDir = newIdx >= oldIdx ? 'right' : 'left';
+      state.activeMentorId = newId;
+      renderMentors();
+    }
+
+    function renderMentors() {
+      const tabsEl = document.getElementById('mentorTabs');
+      const panelEl = document.getElementById('mentorPanel');
+      const activeIdx = MENTORS.findIndex(m => m.id === state.activeMentorId);
+      const active = MENTORS[activeIdx] || MENTORS[0];
+      const animClass = state.mentorTransitionDir === 'left' ? 'mentor-enter-left' : 'mentor-enter-right';
+
+      tabsEl.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          ${MENTORS.map(m => {
+            const isActive = m.id === state.activeMentorId;
+            return `
+              <button type="button" data-mentor-id="${m.id}" class="mentor-tab inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-300 ${
+                isActive
+                  ? 'bg-forest text-limefront shadow-md scale-[1.03]'
+                  : 'border border-ink/15 bg-white text-ink/75 hover:border-forest/40'
+              }">
+                <img src="${m.photo}" alt="${m.name}" class="h-6 w-6 rounded-full object-cover object-top bg-forest" />
+                <span>${m.name}</span>
+              </button>
+            `;
+          }).join('')}
+          <div class="ml-1 flex items-center gap-1">
+            <button id="mentorPrevBtn" type="button" aria-label="Mentor anterior" class="flex h-9 w-9 items-center justify-center rounded-xl border border-ink/15 bg-white text-ink transition hover:border-forest hover:bg-forest hover:text-limefront">←</button>
+            <button id="mentorNextBtn" type="button" aria-label="Próximo mentor" class="flex h-9 w-9 items-center justify-center rounded-xl border border-ink/15 bg-white text-ink transition hover:border-forest hover:bg-forest hover:text-limefront">→</button>
+          </div>
+        </div>
+      `;
+
+      panelEl.innerHTML = `
+        <div class="grid gap-4 border-b border-ink/10 pb-6 sm:grid-cols-3">
+          ${MENTORS.map(m => {
+            const isSel = m.id === state.activeMentorId;
+            return `
+              <button type="button" data-mentor-card="${m.id}" class="mentor-card-pick group flex items-center gap-3.5 rounded-xl border p-3 text-left transition-all duration-300 ${
+                isSel ? 'border-forest bg-forest text-alabaster shadow-lg -translate-y-0.5' : 'border-ink/10 bg-alabaster/70 text-ink hover:border-forest/40'
+              }">
+                <img src="${m.photo}" alt="Foto de ${m.name}" class="h-16 w-14 shrink-0 rounded-lg object-cover object-top bg-obsidian transition-transform duration-300 group-hover:scale-105" />
+                <div class="min-w-0">
+                  <span class="font-mono-label block truncate text-[10px] uppercase ${isSel ? 'text-limefront' : 'text-forest'}">${m.badge}</span>
+                  <p class="font-display truncate text-base font-bold">${m.name}</p>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div class="overflow-hidden pt-6">
+          <div class="${animClass} grid gap-6 md:grid-cols-12 md:items-center">
+            <div class="md:col-span-4">
+              <div class="relative overflow-hidden rounded-2xl border border-ink/10 bg-obsidian shadow-xl">
+                <img
+                  src="${active.photo}"
+                  alt="Retrato oficial de ${active.name}"
+                  class="portrait-reveal aspect-[4/5] w-full max-w-full object-cover object-top"
+                />
+                <div class="absolute bottom-3 left-3 right-3 rounded-lg bg-obsidian/85 px-3 py-2 text-center backdrop-blur-sm">
+                  <span class="font-mono-label text-[10px] uppercase text-limefront">${active.badge}</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-8">
+              <div class="flex items-center gap-2">
+                <span class="font-mono-label rounded-md bg-forest/10 px-2.5 py-1 text-[10px] font-bold uppercase text-forest">Mentor 0${activeIdx + 1} / 03</span>
+                <p class="font-mono-label text-xs font-semibold uppercase text-forest">${active.role}</p>
+              </div>
+              <h3 class="font-display mt-2 text-2xl font-bold text-ink sm:text-3xl">${active.name}</h3>
+              <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">${active.bio}</p>
+              <div class="mt-5 rounded-xl border border-ink/10 bg-alabaster px-4 py-3 text-xs italic text-ink/80">
+                “${active.note}”
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      tabsEl.querySelectorAll('.mentor-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchMentor(btn.dataset.mentorId));
+      });
+      panelEl.querySelectorAll('.mentor-card-pick').forEach(btn => {
+        btn.addEventListener('click', () => switchMentor(btn.dataset.mentorCard));
+      });
+      document.getElementById('mentorPrevBtn').addEventListener('click', () => {
+        const prevIdx = (activeIdx - 1 + MENTORS.length) % MENTORS.length;
+        state.mentorTransitionDir = 'left';
+        state.activeMentorId = MENTORS[prevIdx].id;
+        renderMentors();
+      });
+      document.getElementById('mentorNextBtn').addEventListener('click', () => {
+        const nextIdx = (activeIdx + 1) % MENTORS.length;
+        state.mentorTransitionDir = 'right';
+        state.activeMentorId = MENTORS[nextIdx].id;
+        renderMentors();
+      });
+    }
+
+    // --- RENDER TESTIMONIALS ---
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonialsGrid');
+      const items = TESTIMONIALS[state.testimonialFilter];
+      const fBtn = document.getElementById('filterFrontcampers');
+      const cBtn = document.getElementById('filterComunidade');
+
+      if (state.testimonialFilter === 'frontcampers') {
+        fBtn.className = 'rounded-lg bg-limefront px-4 py-2 text-xs font-bold text-obsidian transition';
+        cBtn.className = 'rounded-lg px-4 py-2 text-xs font-semibold text-alabaster/75 transition hover:text-alabaster';
+      } else {
+        cBtn.className = 'rounded-lg bg-limefront px-4 py-2 text-xs font-bold text-obsidian transition';
+        fBtn.className = 'rounded-lg px-4 py-2 text-xs font-semibold text-alabaster/75 transition hover:text-alabaster';
+      }
+
+      grid.innerHTML = items.map(t => {
+        const initials = t.name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+        const hasVideo = Boolean(t.videoUrl);
+        const videoBlock = hasVideo ? `
+            <div class="mb-4 overflow-hidden rounded-xl border border-white/10 bg-obsidian">
+              <div class="relative aspect-video w-full">
+                <iframe
+                  src="${t.videoUrl}"
+                  title="Depoimento de ${t.name}"
+                  loading="lazy"
+                  class="absolute inset-0 h-full w-full"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          ` : '';
+
+        return `
+          <article class="interactive-card fade-in flex flex-col justify-between rounded-2xl border border-white/10 bg-forest/65 p-5 hover:border-limefront/45">
+            <div>
+              ${videoBlock}
+              <span class="font-mono-label inline-block rounded-md bg-limefront/15 px-2.5 py-1 text-[10px] font-semibold uppercase text-limefront">${t.highlight}</span>
+              <p class="mt-3 text-sm leading-relaxed text-alabaster/85">“${t.quote}”</p>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-obsidian font-mono-label text-xs font-bold text-limefront">${initials}</div>
+                <div>
+                  <p class="text-sm font-semibold text-alabaster">${t.name}</p>
+                  <p class="text-xs text-alabaster/55">${t.role}</p>
+                </div>
+              </div>
+              ${hasVideo ? `<a href="${t.videoUrl}" target="_blank" rel="noopener noreferrer" class="font-mono-label text-[10px] uppercase text-limefront hover:underline">Abrir ↗</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+
+    }
+
+    // --- PAYBACK CALCULATOR ---
+    function updateSimulator() {
+      const ticket = Number(document.getElementById('ticketRange').value);
+      const patients = Number(document.getElementById('patientsRange').value);
+      const installment = 166.42;
+      const fullPrice = 1997;
+
+      const revenue = ticket * patients;
+      const net = revenue - installment;
+      const patientsToPayFull = Math.ceil(fullPrice / Math.max(ticket, 1));
+
+      document.getElementById('ticketVal').textContent = formatBRL(ticket);
+      document.getElementById('patientsVal').textContent = patients === 1 ? '1 paciente' : `${patients} pacientes`;
+      document.getElementById('simRevenue').textContent = formatBRL(revenue);
+      document.getElementById('simNet').textContent = formatBRL(net);
+      document.getElementById('simPayback').textContent = `${patientsToPayFull} ${patientsToPayFull === 1 ? 'paciente' : 'pacientes'}`;
+    }
+
+    // --- BILLING TOGGLE ---
+    function updateBilling() {
+      const iBtn = document.getElementById('billInstallmentBtn');
+      const cBtn = document.getElementById('billCashBtn');
+      const sub = document.getElementById('priceSub');
+      const main = document.getElementById('priceMain');
+      const alt = document.getElementById('priceAlt');
+      const modalSummary = document.getElementById('modalPlanSummary');
+
+      if (state.billingMode === 'installment') {
+        iBtn.className = 'rounded-md bg-limefront px-3 py-1 font-bold text-obsidian transition';
+        cBtn.className = 'rounded-md px-3 py-1 font-medium text-alabaster/70 transition hover:text-alabaster';
+        sub.textContent = '12x mensais de';
+        main.textContent = 'R$ 166,42';
+        alt.textContent = 'ou R$ 1.997 à vista';
+        modalSummary.textContent = '12x de R$ 166,42';
+      } else {
+        cBtn.className = 'rounded-md bg-limefront px-3 py-1 font-bold text-obsidian transition';
+        iBtn.className = 'rounded-md px-3 py-1 font-medium text-alabaster/70 transition hover:text-alabaster';
+        sub.textContent = 'Pagamento único à vista';
+        main.textContent = 'R$ 1.997';
+        alt.textContent = 'ou em até 12x de R$ 166,42';
+        modalSummary.textContent = 'R$ 1.997 à vista';
+      }
+    }
+
+    // --- RENDER FAQ ---
+    function renderFaq() {
+      const list = document.getElementById('faqList');
+      list.innerHTML = FAQS.map((item, idx) => {
+        const isOpen = state.openFaqIndex === idx;
+        return `
+          <div class="rounded-2xl border ${isOpen ? 'border-limefront/40 bg-forest/70' : 'border-white/10 bg-white/5'} transition">
+            <button type="button" data-faq-idx="${idx}" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-4 text-left">
+              <span class="font-display text-base font-bold text-alabaster">${item.q}</span>
+              <span class="font-mono-label text-lg text-limefront">${isOpen ? '−' : '+'}</span>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} border-t border-white/10 px-5 pb-5 pt-3 text-sm leading-relaxed text-alabaster/75">
+              ${item.a}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.faq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.faqIdx);
+          state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+          renderFaq();
+        });
+      });
+    }
+
+    // --- RENDER BRAND BOOK PALETTE ---
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = PALETTE.map(c => `
+        <button type="button" data-hex="${c.hex}" class="palette-swatch group rounded-xl border border-white/15 p-3 text-left transition hover:scale-[1.02]" style="background-color:${c.hex};color:${c.text}">
+          <p class="font-display text-xs font-bold">${c.name}</p>
+          <p class="font-mono-label mt-4 text-[11px] opacity-85">${c.hex}</p>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.palette-swatch').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.hex));
+      });
+    }
+
+    // --- MODAL CONTROLS ---
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // --- INIT ---
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProgramPillars();
+      renderModules();
+
+      document.getElementById('progModeAfter').addEventListener('click', () => {
+        state.programMode = 'after';
+        renderProgramPillars();
+      });
+      document.getElementById('progModeBefore').addEventListener('click', () => {
+        state.programMode = 'before';
+        renderProgramPillars();
+      });
+
+      // Interactive Hero Real Proof Switcher
+      const HERO_CASES = [
+        { tag: 'Caso Real • 1º Mês de Consultório', metric: 'R$ 5.440,00', sub: 'Rafael Lins • 9 pacientes com ~250 seguidores' },
+        { tag: 'Caso Real • Recém-formada', metric: '6K / mês', sub: 'Melice Canez • Precificação e posicionamento' },
+        { tag: 'Caso Real • 1º Dia de Formada', metric: '100% Nutrição', sub: 'Graziele Marques • Saiu do CLT com estrutura' }
+      ];
+      let heroCaseIdx = 0;
+      function setHeroCase(i) {
+        heroCaseIdx = i;
+        const c = HERO_CASES[i];
+        const tagEl = document.getElementById('heroCaseTag');
+        const metEl = document.getElementById('heroCaseMetric');
+        const subEl = document.getElementById('heroCaseSub');
+        if (tagEl) tagEl.textContent = c.tag;
+        if (metEl) metEl.textContent = c.metric;
+        if (subEl) subEl.textContent = c.sub;
+        document.querySelectorAll('.hero-case-dot').forEach((d, idx) => {
+          d.className = idx === i
+            ? 'hero-case-dot h-2 w-6 rounded-full bg-limefront transition-all'
+            : 'hero-case-dot h-2 w-2 rounded-full bg-white/25 transition-all hover:bg-white/50';
+        });
+      }
+      document.querySelectorAll('.hero-case-dot').forEach(btn => {
+        btn.addEventListener('click', () => setHeroCase(Number(btn.dataset.heroCase)));
+      });
+      clearInterval(window.__heroCaseTimer);
+      window.__heroCaseTimer = setInterval(() => setHeroCase((heroCaseIdx + 1) % HERO_CASES.length), 4500);
+      renderMentors();
+      renderTestimonials();
+      updateSimulator();
+      updateBilling();
+      renderFaq();
+      renderPalette();
+      if (window.lucide) window.lucide.createIcons();
+
+      // Mobile menu
+      const mobileMenu = document.getElementById('mobileMenu');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Brand Book modal
+      document.getElementById('openBrandBookBtn').addEventListener('click', () => openModal('brandBookModal'));
+      document.getElementById('openBrandBookMobileBtn').addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        openModal('brandBookModal');
+      });
+      document.getElementById('footerBrandBookBtn').addEventListener('click', () => openModal('brandBookModal'));
+      document.getElementById('closeBrandBookBtn').addEventListener('click', () => closeModal('brandBookModal'));
+
+      // Enroll modal
+      document.getElementById('heroEnrollBtn').addEventListener('click', () => openModal('enrollModal'));
+      document.getElementById('offerEnrollBtn').addEventListener('click', () => openModal('enrollModal'));
+      document.getElementById('closeEnrollBtn').addEventListener('click', () => closeModal('enrollModal'));
+      document.getElementById('resetEnrollBtn').addEventListener('click', () => {
+        document.getElementById('enrollForm').classList.remove('hidden');
+        document.getElementById('enrollSuccess').classList.add('hidden');
+        closeModal('enrollModal');
+      });
+
+      document.getElementById('enrollForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('leadName').value.trim();
+        const stage = document.getElementById('leadStage').value;
+        const plan = state.billingMode === 'installment' ? '12x de R$ 166,42' : 'R$ 1.997 à vista';
+        document.getElementById('enrollForm').classList.add('hidden');
+        document.getElementById('enrollSuccess').classList.remove('hidden');
+        document.getElementById('enrollSuccessMsg').textContent = `${name}, sua simulação de inscrição (${plan}) para o perfil "${stage}" foi registrada nesta demonstração de rebranding.`;
+        showToast('Simulação de inscrição concluída!');
+      });
+
+      // Compare modal
+      document.getElementById('openCompareModalBtn').addEventListener('click', () => openModal('compareModal'));
+      document.getElementById('closeCompareBtn').addEventListener('click', () => closeModal('compareModal'));
+      document.getElementById('closeCompareFooterBtn').addEventListener('click', () => closeModal('compareModal'));
+      document.getElementById('chooseFrontcampFromCompare').addEventListener('click', () => {
+        closeModal('compareModal');
+        openModal('enrollModal');
+      });
+
+      // Legal modal
+      document.getElementById('footerPrivacyBtn').addEventListener('click', () => {
+        document.getElementById('legalTitle').textContent = 'Políticas de Privacidade';
+        document.getElementById('legalBody').textContent = 'Este protótipo de rebranding do Frontcamp (Nutri no Front) é executado localmente no navegador e não envia dados pessoais a servidores externos.';
+        openModal('legalModal');
+      });
+      document.getElementById('footerTermsBtn').addEventListener('click', () => {
+        document.getElementById('legalTitle').textContent = 'Termos de Uso';
+        document.getElementById('legalBody').textContent = 'Todas as condições comerciais exibidas (R$ 1.997 à vista ou 12x de R$ 166,42, 1 ano de acesso completo e 15 dias de garantia incondicional) refletem a oferta pública da página oficial Frontcamp — Nutri no Front.';
+        openModal('legalModal');
+      });
+      document.getElementById('closeLegalBtn').addEventListener('click', () => closeModal('legalModal'));
+      document.getElementById('okLegalBtn').addEventListener('click', () => closeModal('legalModal'));
+
+      // Close modals on backdrop click
+      ['brandBookModal', 'enrollModal', 'compareModal', 'legalModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+
+      // Testimonials filter
+      document.getElementById('filterFrontcampers').addEventListener('click', () => {
+        state.testimonialFilter = 'frontcampers';
+        renderTestimonials();
+      });
+      document.getElementById('filterComunidade').addEventListener('click', () => {
+        state.testimonialFilter = 'comunidade';
+        renderTestimonials();
+      });
+
+      // Simulator listeners
+      document.getElementById('ticketRange').addEventListener('input', updateSimulator);
+      document.getElementById('patientsRange').addEventListener('input', updateSimulator);
+
+      // Billing listeners
+      document.getElementById('billInstallmentBtn').addEventListener('click', () => {
+        state.billingMode = 'installment';
+        updateBilling();
+      });
+      document.getElementById('billCashBtn').addEventListener('click', () => {
+        state.billingMode = 'cash';
+        updateBilling();
+      });
+
+      // --- KINETIC "SOBRE NÓS" SCROLL-LIT TEXT ---
+      const sobreParagraphs = [
+        'Somos uma aceleradora de carreira para nutricionistas. Além de combatermos as pirotecnias que não param de surgir no nosso mercado, enxergamos o sucesso para além de uma agenda lotada.',
+        'Acreditamos que viver bem da nutrição significa ser reconhecido pelo bom trabalho, sentir satisfação em contribuir para a melhoria da vida das pessoas e ter uma remuneração que permita desfrutar de uma vida confortável, com mais tempo de qualidade.',
+        'Através do Frontcamp queremos acelerar seu início de carreira, entregando estratégia e orientação, com a validação de uma metodologia que já ajudou centenas de nutricionistas, assim como você. Vem pro Front!'
+      ];
+      const accentPhrases = new Set(['aceleradora', 'nutricionistas.', 'sucesso', 'viver', 'bem', 'qualidade.', 'Frontcamp', 'Vem', 'pro', 'Front!']);
+      const kineticContainer = document.getElementById('kineticSobreText');
+      const allKineticSpans = [];
+      if (kineticContainer) {
+        kineticContainer.innerHTML = sobreParagraphs.map((p, idx) => {
+          const words = p.split(' ').map(w => `<span class="kinetic-word" data-accent="${accentPhrases.has(w) ? '1' : '0'}">${w}</span>`).join('');
+          return `<p class="${idx > 0 ? 'mt-5' : ''}">${words}</p>`;
+        }).join('');
+        kineticContainer.querySelectorAll('.kinetic-word').forEach(sp => allKineticSpans.push(sp));
+      }
+
+      function updateScrollEffects() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        const bar = document.getElementById('scrollProgress');
+        if (bar) bar.style.width = `${progress}%`;
+
+        // Subtle Hero Card Parallax
+        const heroCard = document.getElementById('heroParallaxCard');
+        if (heroCard && window.innerWidth >= 1024 && scrollTop < 700) {
+          heroCard.style.transform = `translateY(${Math.round(scrollTop * 0.06)}px)`;
+        }
+
+        // Kinetic word illumination based on #sobre viewport position
+        const sobreSection = document.getElementById('sobre');
+        if (sobreSection && allKineticSpans.length > 0) {
+          const rect = sobreSection.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const start = vh * 0.85;
+          const end = -rect.height * 0.15;
+          const rawRatio = (start - rect.top) / Math.max(1, start - end);
+          const ratio = Math.min(1, Math.max(0.08, rawRatio));
+          const litCount = Math.floor(ratio * allKineticSpans.length);
+          for (let i = 0; i < allKineticSpans.length; i++) {
+            const sp = allKineticSpans[i];
+            if (i < litCount) {
+              sp.classList.add(sp.dataset.accent === '1' ? 'lit-accent' : 'lit');
+            } else {
+              sp.classList.remove('lit', 'lit-accent');
+            }
+          }
+        }
+
+        // Storytelling Curriculum Scroll-Spy (builds blueprint as you scroll)
+        const chapters = document.querySelectorAll('#storyChaptersList .story-chapter');
+        if (chapters.length > 0) {
+          const triggerY = (window.innerHeight || 800) * 0.48;
+          let bestIdx = state.activeModuleIndex;
+          let bestDist = Infinity;
+          chapters.forEach(ch => {
+            const rect = ch.getBoundingClientRect();
+            const mid = rect.top + rect.height * 0.35;
+            const dist = Math.abs(mid - triggerY);
+            if (rect.top < (window.innerHeight || 800) * 0.85 && rect.bottom > 80 && dist < bestDist) {
+              bestDist = dist;
+              bestIdx = Number(ch.dataset.chapterIdx);
+            }
+          });
+          if (bestIdx !== state.activeModuleIndex) {
+            state.activeModuleIndex = bestIdx;
+            updateBlueprintProgressUI();
+          }
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollEffects, { passive: true });
+      window.addEventListener('resize', updateScrollEffects, { passive: true });
+      updateScrollEffects();
+
+      // --- INTERSECTION OBSERVER SCROLL REVEALS ---
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      // --- ANIMATED COUNT-UP NUMBERS ---
+      const counters = document.querySelectorAll('[data-count-to]');
+      function animateCounter(el) {
+        const target = Number(el.dataset.countTo || 0);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const usePt = el.dataset.format === 'pt';
+        const duration = 1100;
+        const startTime = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = Math.round(target * eased);
+          const formatted = usePt ? current.toLocaleString('pt-BR') : String(current);
+          el.textContent = `${prefix}${formatted}${suffix}`;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      if ('IntersectionObserver' in window) {
+        const cObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              cObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.4 });
+        counters.forEach(c => cObserver.observe(c));
+      }
+    });
+  </script>
+</body>
+</html>
